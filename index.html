@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Lucia Amoretti / DMT2BV / Turno Tarde / 2025</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- INPUT TOGGLE -->
+  <input type="checkbox" id="menuToggle">
+
+  <!-- MENÚ -->
+  <div class="menu-desplegable">
+    <h2>MENÚ</h2>
+    <label for="menuToggle"><a href="#proximos-shows" onclick="ocultoMenu()">Próximas Presentaciones</a></label>
+    <label for="menuToggle"><a href="#biografia" onclick="ocultoMenu()">Biografía</a></label>
+    <label for="menuToggle"><a href="#instruccion-musical" onclick="ocultoMenu()">Instrucción Musical</a></label>
+    <label for="menuToggle"><a href="#discografia" onclick="ocultoMenu()">Discografía</a></label>
+    <label for="menuToggle"><a href="#galeria" onclick="ocultoMenu()">Galería Audiovisual</a></label>
+    <label for="menuToggle"><a href="#contacto" onclick="ocultoMenu()">Contacto</a></label>
+  </div>
+
+  <!-- OVERLAY -->
+  <label for="menuToggle" class="menu-overlay"></label>
+
+  <header class="cabecera">
+    <div class="navegacion">
+      <div class="logo">
+        <img src="imagenes-web/iconos/logo.png" alt="Logo Javier Amoretti">
+      </div>
+      <label for="menuToggle" class="boton-menu">
+        <img
+          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMgNkgyMU0zIDEySDIxTTMgMThIMjEiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+"
+          alt="Menú">
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="principal">
+      <div class="contenedor">
+        <h1>Javier Amoretti</h1>
+        <div class="banner">
+          <p class="subtitulo">Guitarrista - Compositor - Docente</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- PRÓXIMAS PRESENTACIONES -->
+    <section class="proximos-shows" id="proximos-shows">
+      <div class="contenedor">
+        <h2>Próximas Presentaciones</h2>
+        <div class="tarjeta-show">
+          <div class="contenido-show">
+            <div class="fecha-show">VIERNES 12 SEPTIEMBRE</div>
+            <h3 class="titulo-show">Las Bordonas</h3>
+          </div>
+          <div class="imagen-show">
+            <img src="imagenes-web/flyer/proximaspresentaciones.jpeg" alt="" class="img-fluid flyer">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIOGRAFÍA -->
+    <section class="biografia" id="biografia">
+      <div class="contenedor">
+        <h2>Biografía</h2>
+        <input type="checkbox" id="toggleBio" class="toggle-bio">
+        <div class="bio-corta">
+          <p>Nació en Buenos Aires en 1972, y comenzó sus estudios de guitarra clásica a los 8 años.
+            Durante los años 90 integró diversos grupos de la escena del Rock y Blues en Argentina junto a músicos del
+            legendario "Pappo". </p>
+          <p>En 1999 fundó el grupo Las Bordonas y acompañó a grandes figuras de Tango como Alberto Podestá, Enzo
+            Valentino y Juan Carlos Godoy...</p>
+
+        </div>
+        <div class="bio-larga">
+          <p>Nació en Buenos Aires en 1972, y comenzó sus estudios de guitarra clásica a los 8 años.
+            Durante los años 90 integró diversos grupos de la escena del Rock y Blues en Argentina junto a músicos del
+            legendario "Pappo". </p>
+          <p>En 1999 fundó el grupo Las Bordonas y acompañó a grandes figuras de Tango como Alberto Podestá, Enzo
+            Valentino y Juan Carlos Godoy.</p>
+          <p>Trabajó con Gustavo Santaolalla en giras por Europa y América, incluyendo escenarios como el Teatro Olympia
+            de París y Lincoln Center de Nueva York.</p>
+          <p>Del 2004 al 2006 acompañó al violinista Javier Casalla en la promoción Europea de su primer disco solista.
+          </p>
+          <p>Participó en festivales internacionales como WOMAD, Pirineos Sur, La Mar de Músicas, Womex y La Línea.</p>
+          <p>Realizó arreglos de 6 discos de Las Bordonas, incluido "Alta Gama" con Alberto Podestá en 2011.</p>
+          <p>Dirige el Ensamble NuevosAires desde 2012 y dicta clases en la especialización de Guitarra Tango.</p>
+        </div>
+        <label for="toggleBio" class="boton-leer"><span class="texto-leer"></span></label>
+      </div>
+    </section>
+
+    <!-- INSTRUCCIÓN MUSICAL -->
+    <section class="proximos-shows" id="instruccion-musical">
+      <div class="biografia">
+        <h2>Instrucción Musical</h2>
+        <div class="tarjetas-instruccion">
+          <div class="tarjeta-instruccion">
+            <h3>Clases</h3>
+            <p>Aprende guitarra de tango con un enfoque metodológico adaptado a tu nivel y tus intereses musicales.</p>
+            <a href="#" class="leer-mas">Ver Más ></a>
+          </div>
+          <div class="tarjeta-instruccion">
+            <h3>Talleres</h3>
+            <p>Formación en donde la práctica colectiva potencia la experiencia y el aprendizaje.</p>
+            <a href="#" class="leer-mas">Ver Más ></a>
+          </div>
+          <div class="tarjeta-instruccion">
+            <h3>Formación Integral</h3>
+            <p>Desde técnica instrumental hasta arreglos y estilos del tango, con la guía de un docente de larga
+              trayectoria internacional.</p>
+            <a href="#" class="leer-mas">Ver Más ></a>
+          </div>
+          <div class="tarjeta-instruccion">
+            <h3>Ensamble Nuevos Aires</h3>
+            <p>Destinado a guitarristas y cantores con quienes realiza presentaciones en escenarios de Buenos Aires.</p>
+            <a href="#" class="leer-mas">Ver Más ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOGRAFÍA -->
+    <section class="discografia" id="discografia">
+      <h2>Discografía</h2>
+      <div class="carousel-container">
+        <input type="radio" name="carousel" id="slide1" checked>
+        <input type="radio" name="carousel" id="slide2">
+        <input type="radio" name="carousel" id="slide3">
+        <input type="radio" name="carousel" id="slide4">
+
+
+        <div class="carousel-images">
+          <div class="card-img">
+            <img src="/imagenes-web/discos/MANIFIESTO.png" alt="">
+             <p>2011</p> <p>Manifesto</p>
+          
+          </div>
+          <div class="card-img">
+            <img src="/imagenes-web/discos/SELECCION 15 AÑOS.png" alt="">
+             <p>2015</p><p>Seleccion 15 años</p>
+          </div>
+          <div class="card-img">
+            <img src="/imagenes-web/discos/tangoconguitarras.png" alt="">
+             <p>2019</p><p>Ensamble</p>
+          </div>
+          <div class="card-img">
+            <img src="/imagenes-web/discos/tiempomilonguero.png" alt="">
+             <p>2021</p><p>Tiempo Milonguero</p>
+          </div>
+        </div>
+
+        <!-- Indicadores de puntos -->
+        <div class="carousel-controls">
+          <label for="slide1"></label>
+          <label for="slide2"></label>
+          <label for="slide3"></label>
+          <label for="slide4"></label>
+        </div>
+    </section>
+
+    <!-- GALERÍA AUDIOVISUAL -->
+    <section class="proximos-shows" id="galeria">
+      <div class="biografia">
+        <h2>Galería</h2>
+        <div class="rejilla-galeria">
+          <input type="radio" name="galeria" id="galeria1" class="galeria-input" checked>
+          <input type="radio" name="galeria" id="galeria2" class="galeria-input">
+          <input type="radio" name="galeria" id="galeria3" class="galeria-input">
+
+          <div class="galeria-track">
+            <div class="item-galeria">
+              <img src="imagenes-web/galeria/1.jpg" alt="javier en una clase" class="img-fluid">
+            </div>
+            <div class="item-galeria">
+              <img src="imagenes-web/galeria/4.jpg" alt="javier con una cantante" class="img-fluid">
+            </div>
+            <div class="item-galeria">
+              <img src="imagenes-web/galeria/Bordonas-CafeBerlin2.jpg" alt="javier con su ensamble de guitarras" class="img-fluid">
+            </div>
+          </div>
+
+          <!-- Indicadores de puntos (solo mobile) -->
+          <div class="galeria-controls">
+            <label for="galeria1"></label>
+            <label for="galeria2"></label>
+            <label for="galeria3"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <footer class="contacto" id="contacto">
+      <div class="contenedor">
+        <h2>Contacto</h2>
+        <div class="info-contacto">
+          <p>Lucia Amoretti / DMT2BV / Turno Tarde / 2025 / Diseño Multimedial </p>
+          <p><a href="mailto:javieramoretti@gmail.com"
+              style="color:#fff; text-decoration:none;">javieramoretti@gmail.com</a></p>
+          <p><a href="tel:+5491155058070" style="color:#fff; text-decoration:none;">+54 9 11 5505 8070</a></p>
+        </div>
+        <div class="enlaces-sociales">
+          <a href="https://www.instagram.com" target="_blank">
+            <img src="imagenes-web/iconos/Instagram.png" alt="Instagram" width="40"> </a>
+          <a href="https://www.facebook.com" target="_blank">
+            <img src="imagenes-web/iconos/Facebook.png" alt="Facebook" width="40">
+          </a>
+          <a href="https://www.youtube.com" target="_blank">
+            <img src="imagenes-web/iconos/YouTube.png" alt="YouTube" width="40">
+          </a>
+        </div>
+      </div>
+    </footer>
+
+
+  </main>
+
+</body>
+
+<script>
+
+  function ocultoMenu(){
+    document.getElementById('menuToggle').checked = false
+  }
+  </script>
+
+</html>

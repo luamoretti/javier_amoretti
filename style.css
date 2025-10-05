@@ -1,0 +1,743 @@
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+     @font-face {
+    font-family: 'High Spirited Regular';
+    font-style: normal;
+    font-weight: normal;
+    src: local('High Spirited Regular'), url('fuente/HighSpirited.woff') format('woff');
+    }
+
+      /* CABECERA */
+      .cabecera {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        backdrop-filter: blur(25px);
+      }
+
+      .navegacion {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+      }
+
+      .logo img {
+        height: 50px;
+        width: auto;
+        display: block;
+      }
+
+      .boton-menu {
+        background: none;
+        border: none;
+        cursor: pointer;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .boton-menu img {
+        width: 24px;
+        height: 24px;
+        filter: invert(1);
+      }
+
+      /* INPUT TOGGLE */
+      #menuToggle {
+        display: none;
+      }
+
+      /* MENÚ DESPLEGABLE */
+      .menu-desplegable {
+        position: fixed;
+        top: 0;
+        right: -350px;
+        width: 350px;
+        height: 100%;
+        background: #000;
+        display: flex;
+        flex-direction: column;
+        padding: 60px 20px;
+        transition: right 0.3s ease;
+        text-align: right;
+        z-index: 1001;
+      }
+
+      #menuToggle:checked+.menu-desplegable {
+        right: 0;
+      }
+
+      .menu-desplegable h2 {
+        color: #fff;
+        font-size: 24px;
+        margin-bottom: 40px;
+        font-style: italic;
+      }
+
+      .menu-desplegable a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        margin-bottom: 20px;
+        display: block;
+        text-align: right;
+      }
+
+      .menu-desplegable a:hover {
+        opacity: 0.7;
+      }
+
+      /* OVERLAY */
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+        z-index: 1000;
+        cursor: pointer;
+      }
+
+      #menuToggle:checked~.menu-overlay {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* SECCIÓN HERO */
+      main {
+        margin-top: 80px;
+      }
+
+      .principal {
+        text-align: center;
+        padding: 60px 20px 0px;
+      }
+
+      .principal h1 {
+        font-family: 'High Spirited Regular';
+        font-size: 9.5rem;
+        color: #fff;
+        margin-bottom: 10px;
+        font-weight: normal;
+      }
+
+      .principal .subtitulo {
+        color: #ccc;
+        margin-bottom: 60px;
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+
+      /* PRÓXIMOS SHOWS */
+      .proximos-shows {
+        background: linear-gradient(135deg, #1a1a1a, #000);
+        padding: 40px 0;
+       
+      }
+
+      h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        color: #fff;
+        font-style: italic;
+        text-align: center;
+      }
+
+      .tarjeta-show {
+        background: #111;
+        border-radius: 10px;
+        padding: 30px;
+        margin: 20px 0;
+        display: grid;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .fecha-show {
+        color: #fff;
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .titulo-show {
+        font-size: 32px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #fff;
+      }
+
+      .imagen-show {
+        width: 100%;
+        max-width: 400px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+      }
+
+ .flyer {  border-radius: 5%;
+      }
+
+      /* BIOGRAFÍA */
+      .biografia {
+        padding: 60px 0;
+      }
+
+      .biografia p {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        text-align: justify;
+        color: #fff;
+      }
+
+      .toggle-bio {
+        display: none;
+      }
+
+      .bio-corta {
+        display: block;
+      }
+
+      .bio-larga {
+        display: none;
+      }
+
+      .toggle-bio:checked~.bio-corta {
+        display: none;
+      }
+
+      .toggle-bio:checked~.bio-larga {
+        display: block;
+      }
+
+      .toggle-bio:checked~label .texto-leer::before {
+        content: "Leer Menos ";
+      }
+
+      .toggle-bio:checked~label .texto-leer::after {
+        content: "<";
+      }
+
+      .texto-leer::before {
+        content: "Leer Más ";
+      }
+
+      .texto-leer::after {
+        content: ">";
+      }
+
+      .boton-leer {
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 20px auto 0;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        max-width: 200px;
+        transition: all 0.3s ease;
+      }
+
+      .boton-leer:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      /* INSTRUCCIÓN MUSICAL */
+      .instruccion-musical {
+        background: #111;
+        padding: 60px 0;
+      }
+
+      .tarjetas-instruccion {
+        display: grid;
+        gap: 20px;
+      }
+
+      .tarjeta-instruccion {
+        border-radius: 10px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .tarjeta-instruccion h3 {
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+
+      .tarjeta-instruccion p {
+        color: #fff;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .tarjeta-instruccion .leer-mas {
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 20px auto 0;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        width: 30%;
+        float: right;
+      }
+
+      /* DISCOGRAFÍA */
+      .card-img {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        border-radius: 20px;
+        padding: 10px;
+        margin: 10px 0px;
+        ;
+      }
+
+      /* GALERÍA AUDIOVISUAL */
+      .galeria {
+        background: #111;
+        padding: 60px 0;
+      }
+
+      /* .item-galeria { width:100%; height:200px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#666; } */
+
+      /* CONTACTO / REDES */
+      .contacto {
+        padding: 60px 0;
+        text-align: center;
+      }
+
+
+
+      .info-contacto {
+        margin-bottom: 30px;
+      }
+
+      .info-contacto p {
+        color: #fff;
+        margin-bottom: 10px;
+      }
+
+      .enlaces-sociales {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .enlaces-sociales a {
+        color: #fff;
+        font-size: 24px;
+        display: inline-block;
+        transition: opacity 0.3s ease;
+      }
+
+      .enlaces-sociales a:hover {
+        opacity: 0.7;
+      }
+
+      /* MEDIA QUERIES */
+      @media (min-width:768px) {
+  
+
+    .banner{
+      background-image: url('imagenes-web/galeria/guitarra.jpg') ;
+      width: 100%;
+    height: 400px;
+    background-position: left;
+    background-repeat: no-repeat;
+    }
+        .tarjetas-instruccion {
+          grid-template-columns: 1fr;
+        }
+
+        .carousel-images {
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        input[type="radio"][name="carousel"] {
+          display: none;
+        }
+      
+       .tarjeta-instruccion .leer-mas {
+          width: 40%;
+        }
+      }
+      
+
+      @media (min-width:1024px) {
+  
+
+        .rejilla-galeria {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .tarjetas-instruccion {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .tarjeta-show {
+          display: flex;
+          justify-content: space-around;
+          gap: 30px;
+          align-items: center;
+          text-align: left;
+        }
+
+        .imagen-show {
+          margin: 0;
+        }
+
+
+        .carousel-images {
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .carousel-images img {
+          width: 250px;
+          padding: 10px;
+        }
+
+        input[type="radio"][name="carousel"] {
+          display: none;
+        }
+      }
+
+      /* CAROUSEL - SOLO MOBILE */
+      @media (max-width: 768px) {
+
+        h1 {
+          font-size: 8rem !important;
+        line-height: 100%;}
+
+         .tarjeta-instruccion .leer-mas {
+          width: 50%;
+        }
+
+        .carousel-container {
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          padding: 40px 0;
+        }
+
+        /* Ocultar radio buttons */
+        .carousel-container input[type="radio"] {
+          display: none;
+        }
+
+        /* Contenedor de las imágenes */
+        .carousel-images {
+          display: flex;
+          transition: transform 0.5s ease;
+          width: 100%;
+        }
+
+        /* Cada tarjeta */
+        .card-img {
+          min-width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+
+        .card-img img {
+          width: 280px;
+          height: 280px;
+          border-radius: 50%;
+          border: 3px solid #555;
+          object-fit: cover;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+          margin-bottom: 20px;
+        }
+
+        .card-img p {
+          font-size: 18px;
+          text-align: center;
+          color: #fff;
+          margin-top: 10px;
+        }
+
+        /* Estados del carousel según input checked */
+        #slide1:checked~.carousel-images {
+          transform: translateX(0%);
+        }
+
+        #slide2:checked~.carousel-images {
+          transform: translateX(-100%);
+        }
+
+        #slide3:checked~.carousel-images {
+          transform: translateX(-200%);
+        }
+
+        #slide4:checked~.carousel-images {
+          transform: translateX(-300%);
+        }
+
+        /* Controles de navegación */
+        .carousel-controls {
+          position: absolute;
+          bottom: 10px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          gap: 10px;
+          z-index: 10;
+        }
+
+        .carousel-controls label {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.3);
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: block;
+        }
+
+        #slide1:checked~.carousel-controls label[for="slide1"],
+        #slide2:checked~.carousel-controls label[for="slide2"],
+        #slide3:checked~.carousel-controls label[for="slide3"],
+        #slide4:checked~.carousel-controls label[for="slide4"] {
+          background: #fff;
+          transform: scale(1.3);
+        }
+
+
+
+      }
+
+
+      .img-fluid {
+        width: 100%;
+        height: auto;
+      }
+
+      .biografia,
+      .discografia,
+      .galeria,
+      .contacto,
+      .instruccion-musical,
+      .tarjeta-show {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+
+      /* ========== CAROUSEL MOBILE Y TABLET ========== */
+      @media (max-width: 1023px) {
+        .rejilla-galeria {
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          padding: 20px 0 60px;
+        }
+
+        /* Ocultar radio buttons */
+        .galeria-input {
+          display: none;
+        }
+
+        /* Contenedor de las imágenes */
+        .galeria-track {
+          display: flex;
+          transition: transform 0.5s ease;
+          width: 100%;
+        }
+
+        /* Cada item de galería */
+        .item-galeria {
+          min-width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 20px;
+        }
+
+        .item-galeria img {
+          width: 100%;
+          max-width: 400px;
+          height: auto;
+          border-radius: 10px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+          object-fit: cover;
+        }
+
+        .img-fluid {
+          max-width: 100%;
+          height: auto;
+        }
+
+        /* Estados del carousel según input checked */
+        #galeria1:checked~.galeria-track {
+          transform: translateX(0%);
+        }
+
+        #galeria2:checked~.galeria-track {
+          transform: translateX(-100%);
+        }
+
+        #galeria3:checked~.galeria-track {
+          transform: translateX(-200%);
+        }
+
+        /* Indicadores de puntos */
+        .galeria-controls {
+          position: absolute;
+          bottom: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          gap: 10px;
+          z-index: 10;
+        }
+
+        .galeria-controls label {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.3);
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: block;
+        }
+
+        #galeria1:checked~.galeria-controls label[for="galeria1"],
+        #galeria2:checked~.galeria-controls label[for="galeria2"],
+        #galeria3:checked~.galeria-controls label[for="galeria3"] {
+          background: #fff;
+          transform: scale(1.3);
+        }
+
+        /* Flechas de navegación */
+        .galeria-arrows {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          padding: 0 5px;
+          pointer-events: none;
+          z-index: 10;
+        }
+
+        .galeria-arrows label {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.2);
+          border: 2px solid rgba(255, 255, 255, 0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          pointer-events: all;
+          font-size: 20px;
+          color: #fff;
+          transition: all 0.3s ease;
+          backdrop-filter: blur(5px);
+        }
+
+        .galeria-arrows label:hover {
+          background: rgba(255, 255, 255, 0.3);
+          transform: scale(1.1);
+        }
+
+        .galeria-arrow-prev::before {
+          content: '‹';
+        }
+
+        .galeria-arrow-next::before {
+          content: '›';
+        }
+      }
+
+      /* ========== DESKTOP - GRID NORMAL ========== */
+      @media (min-width: 1024px) {
+        .galeria-track {
+          display: flex;
+          justify-content: space-around;
+          gap: 20px;
+        }
+        
+
+        .item-galeria {
+          width: 100%;
+          height: 250px;
+          background: #333;
+          border-radius: 10px;
+          overflow: hidden;
+        }
+
+        .item-galeria img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.3s ease;
+        }
+
+        .item-galeria img:hover {
+          transform: scale(1.05);
+        }
+
+        .img-fluid {
+          max-width: 100%;
+          height: auto;
+        }
+
+        /* Ocultar controles de carousel en desktop */
+        .galeria-input,
+        .galeria-controls,
+        .galeria-arrows {
+          display: none;
+        }
+      }
